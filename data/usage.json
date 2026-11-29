@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "fetched_at": "2026-11-30T07:25:56+09:00",
+  "fetched_at": "2026-11-30T07:36:17+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": null,
-        "resets_at": null
+        "used_percent": 13.0,
+        "resets_at": "2026-11-30T12:20:00+09:00"
       },
       "weekly": {
-        "used_percent": 89.0,
+        "used_percent": 92.0,
         "resets_at": "2026-11-30T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-11-29T23:43:51+09:00",
-      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
+      "as_of": "2026-11-30T07:30:27+09:00",
+      "error": null,
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-11-23T09:00:00+09:00",
@@ -24,25 +24,25 @@
           "6": 53.0,
           "7": 64.0
         },
-        "last_weekly_used": 89.0
+        "last_weekly_used": 92.0
       }
     },
     "codex": {
       "five_hour": {
-        "used_percent": 0.0,
-        "resets_at": "2026-11-30T12:25:42+09:00"
+        "used_percent": 17.0,
+        "resets_at": "2026-11-30T12:33:14+09:00"
       },
       "weekly": {
-        "used_percent": 51.0,
-        "resets_at": "2026-12-02T20:38:44+09:00"
+        "used_percent": 54.0,
+        "resets_at": "2026-12-02T20:38:43+09:00"
       },
       "reset_count": 3,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-11-30T07:25:42+09:00",
+      "as_of": "2026-11-30T07:36:10+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-02T05:38:23+09:00",
       "day_track": {
-        "week_start": "2026-11-25T20:38:44+09:00",
+        "week_start": "2026-11-25T20:38:43+09:00",
         "day_start_used": {
           "1": 0.0,
           "2": 8.0,
@@ -50,11 +50,11 @@
           "4": 21.0,
           "5": 36.0
         },
-        "last_weekly_used": 51.0
+        "last_weekly_used": 54.0
       }
     },
     "antigravity": {
-      "as_of": "2026-11-30T07:25:42+09:00",
+      "as_of": "2026-11-30T07:36:10+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -99,7 +99,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-11-30T12:25:49+09:00",
+            "resets_at": "2026-11-30T12:36:15+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
