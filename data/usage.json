@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-02T00:04:02+09:00",
+  "fetched_at": "2026-12-02T00:14:41+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -27,28 +27,28 @@
     },
     "codex": {
       "five_hour": {
-        "used_percent": 6.0,
-        "resets_at": "2026-12-02T04:28:24+09:00"
+        "used_percent": 27.0,
+        "resets_at": "2026-12-02T04:28:23+09:00"
       },
       "weekly": {
-        "used_percent": 1.0,
-        "resets_at": "2026-12-08T23:28:24+09:00"
+        "used_percent": 4.0,
+        "resets_at": "2026-12-08T23:28:23+09:00"
       },
       "reset_count": 2,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-02T00:03:55+09:00",
+      "as_of": "2026-12-02T00:14:34+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-13T06:28:44+09:00",
       "day_track": {
-        "week_start": "2026-12-01T23:28:24+09:00",
+        "week_start": "2026-12-01T23:28:23+09:00",
         "day_start_used": {
           "1": 0.0
         },
-        "last_weekly_used": 1.0
+        "last_weekly_used": 4.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-02T00:03:55+09:00",
+      "as_of": "2026-12-02T00:14:34+09:00",
       "source": "agy -p /usage",
       "current_model": "Claude Sonnet 5.5 (Low)",
       "totals": {
@@ -91,8 +91,8 @@
           "key": "agy_gemini_models",
           "name": "Gemini Models",
           "five_hour": {
-            "used_percent": 12.0,
-            "remain_percent": 88.0,
+            "used_percent": 11.0,
+            "remain_percent": 89.0,
             "resets_at": "2026-12-02T02:58:10+09:00",
             "prompts": 15,
             "steps": 95,
