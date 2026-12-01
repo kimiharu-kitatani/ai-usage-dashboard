@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-01T10:28:50+09:00",
+  "fetched_at": "2026-12-01T10:46:42+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 16.0,
+        "used_percent": 17.0,
         "resets_at": "2026-12-01T13:40:00+09:00"
       },
       "weekly": {
-        "used_percent": 10.0,
+        "used_percent": 11.0,
         "resets_at": "2026-12-07T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-01T10:05:43+09:00",
+      "as_of": "2026-12-01T10:28:25+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -22,7 +22,7 @@
           "1": 0.0,
           "2": 10.0
         },
-        "last_weekly_used": 10.0
+        "last_weekly_used": 11.0
       }
     },
     "codex": {
@@ -36,7 +36,7 @@
       },
       "reset_count": 3,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-01T10:28:28+09:00",
+      "as_of": "2026-12-01T10:46:35+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-02T05:38:23+09:00",
       "day_track": {
@@ -53,7 +53,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-01T10:28:28+09:00",
+      "as_of": "2026-12-01T10:46:35+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -98,7 +98,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-01T15:28:36+09:00",
+            "resets_at": "2026-12-01T15:46:39+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
