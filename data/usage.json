@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-02T00:54:17+09:00",
+  "fetched_at": "2026-12-02T01:07:13+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -27,7 +27,7 @@
     },
     "codex": {
       "five_hour": {
-        "used_percent": 87.0,
+        "used_percent": 92.0,
         "resets_at": "2026-12-02T04:28:23+09:00"
       },
       "weekly": {
@@ -36,7 +36,7 @@
       },
       "reset_count": 2,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-02T00:54:11+09:00",
+      "as_of": "2026-12-02T01:07:06+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-13T06:28:44+09:00",
       "day_track": {
@@ -48,7 +48,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-02T00:54:11+09:00",
+      "as_of": "2026-12-02T01:07:06+09:00",
       "source": "agy -p /usage",
       "current_model": "Claude Sonnet 5.5 (Low)",
       "totals": {
@@ -56,34 +56,34 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 25,
-          "steps": 122,
-          "input_tokens": 2244386,
-          "output_tokens": 126870,
-          "cache_read_tokens": 13026360,
-          "total_tokens": 2371256
+          "prompts": 26,
+          "steps": 125,
+          "input_tokens": 2388470,
+          "output_tokens": 127535,
+          "cache_read_tokens": 13339453,
+          "total_tokens": 2516005
         },
         "today": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 6,
-          "steps": 21,
-          "input_tokens": 446880,
-          "output_tokens": 8532,
-          "cache_read_tokens": 2051927,
-          "total_tokens": 455412
+          "prompts": 7,
+          "steps": 24,
+          "input_tokens": 590964,
+          "output_tokens": 9197,
+          "cache_read_tokens": 2365020,
+          "total_tokens": 600161
         },
         "weekly": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 108,
-          "steps": 1300,
-          "input_tokens": 27074400,
-          "output_tokens": 1753992,
-          "cache_read_tokens": 243787977,
-          "total_tokens": 28828392
+          "prompts": 109,
+          "steps": 1303,
+          "input_tokens": 27218484,
+          "output_tokens": 1754657,
+          "cache_read_tokens": 244101070,
+          "total_tokens": 28973141
         }
       },
       "models": [
@@ -136,39 +136,39 @@
           "key": "agy_claude_and_gpt_models",
           "name": "Claude and GPT models",
           "five_hour": {
-            "used_percent": 81.0,
-            "remain_percent": 19.0,
+            "used_percent": 96.0,
+            "remain_percent": 4.0,
             "resets_at": "2026-12-02T04:49:38+09:00",
-            "prompts": 10,
-            "steps": 23,
-            "input_tokens": 672989,
-            "output_tokens": 8090,
-            "cache_read_tokens": 2551113,
-            "total_tokens": 681079
+            "prompts": 11,
+            "steps": 26,
+            "input_tokens": 817073,
+            "output_tokens": 8755,
+            "cache_read_tokens": 2864206,
+            "total_tokens": 825828
           },
           "today": {
             "used_percent": null,
             "remain_percent": null,
             "resets_at": null,
-            "prompts": 6,
-            "steps": 17,
-            "input_tokens": 423671,
-            "output_tokens": 6642,
-            "cache_read_tokens": 2008591,
-            "total_tokens": 430313
+            "prompts": 7,
+            "steps": 20,
+            "input_tokens": 567755,
+            "output_tokens": 7307,
+            "cache_read_tokens": 2321684,
+            "total_tokens": 575062
           },
           "weekly": {
-            "used_percent": 86.0,
-            "remain_percent": 14.0,
+            "used_percent": 94.0,
+            "remain_percent": 6.0,
             "resets_at": "2026-12-04T22:19:47+09:00",
-            "prompts": 14,
-            "steps": 34,
-            "input_tokens": 1713105,
-            "output_tokens": 19021,
-            "cache_read_tokens": 6292189,
-            "total_tokens": 1732126
+            "prompts": 15,
+            "steps": 37,
+            "input_tokens": 1857189,
+            "output_tokens": 19686,
+            "cache_read_tokens": 6605282,
+            "total_tokens": 1876875
           },
-          "last_used_at": "2026-12-02T00:52:51+09:00",
+          "last_used_at": "2026-12-02T00:58:29+09:00",
           "day_track": {
             "week_start": "2026-11-27T22:19:47+09:00",
             "day_start_used": {
@@ -178,7 +178,7 @@
               "4": 46.0,
               "5": 46.0
             },
-            "last_weekly_used": 86.0
+            "last_weekly_used": 94.0
           }
         }
       ],
