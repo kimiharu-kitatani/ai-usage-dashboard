@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-02T14:09:23+09:00",
+  "fetched_at": "2026-12-02T14:19:36+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 1.0,
+        "used_percent": 9.0,
         "resets_at": "2026-12-02T15:50:00+09:00"
       },
       "weekly": {
-        "used_percent": 21.0,
+        "used_percent": 23.0,
         "resets_at": "2026-12-07T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-02T10:59:34+09:00",
+      "as_of": "2026-12-02T14:09:15+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -23,7 +23,7 @@
           "2": 10.0,
           "3": 20.0
         },
-        "last_weekly_used": 21.0
+        "last_weekly_used": 23.0
       }
     },
     "codex": {
@@ -37,7 +37,7 @@
       },
       "reset_count": 2,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-02T14:09:14+09:00",
+      "as_of": "2026-12-02T14:19:29+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-13T06:28:44+09:00",
       "day_track": {
@@ -49,7 +49,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-02T14:09:14+09:00",
+      "as_of": "2026-12-02T14:19:29+09:00",
       "source": "agy -p /usage",
       "current_model": "Claude Sonnet 5.5 (Low)",
       "totals": {
@@ -94,7 +94,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-02T19:09:18+09:00",
+            "resets_at": "2026-12-02T19:19:31+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
