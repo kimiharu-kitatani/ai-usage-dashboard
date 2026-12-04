@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-04T09:47:07+09:00",
+  "fetched_at": "2026-12-04T09:59:22+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": null,
-        "resets_at": null
+        "used_percent": 6.0,
+        "resets_at": "2026-12-04T14:40:00+09:00"
       },
       "weekly": {
-        "used_percent": 47.0,
+        "used_percent": 48.0,
         "resets_at": "2026-12-07T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-03T22:52:51+09:00",
-      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
+      "as_of": "2026-12-04T09:49:58+09:00",
+      "error": null,
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-11-30T09:00:00+09:00",
@@ -25,21 +25,21 @@
           "4": 34.0,
           "5": 47.0
         },
-        "last_weekly_used": 47.0
+        "last_weekly_used": 48.0
       }
     },
     "codex": {
       "five_hour": {
-        "used_percent": 30.0,
+        "used_percent": 40.0,
         "resets_at": "2026-12-04T13:29:52+09:00"
       },
       "weekly": {
-        "used_percent": 18.0,
+        "used_percent": 20.0,
         "resets_at": "2026-12-10T16:40:44+09:00"
       },
       "reset_count": 2,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-04T09:46:56+09:00",
+      "as_of": "2026-12-04T09:59:16+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-13T06:28:44+09:00",
       "day_track": {
@@ -47,11 +47,11 @@
         "day_start_used": {
           "1": 0.0
         },
-        "last_weekly_used": 18.0
+        "last_weekly_used": 20.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-04T09:46:56+09:00",
+      "as_of": "2026-12-04T09:59:16+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -96,7 +96,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-04T14:46:59+09:00",
+            "resets_at": "2026-12-04T14:59:18+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
