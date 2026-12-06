@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-06T12:32:10+09:00",
+  "fetched_at": "2026-12-06T12:42:51+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 40.0,
+        "used_percent": 41.0,
         "resets_at": "2026-12-06T14:50:00+09:00"
       },
       "weekly": {
-        "used_percent": 78.0,
+        "used_percent": 79.0,
         "resets_at": "2026-12-07T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-06T12:02:32+09:00",
+      "as_of": "2026-12-06T12:32:02+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -27,13 +27,13 @@
           "6": 60.0,
           "7": 73.0
         },
-        "last_weekly_used": 78.0
+        "last_weekly_used": 79.0
       }
     },
     "codex": {
       "five_hour": {
         "used_percent": 72.0,
-        "resets_at": "2026-12-06T14:55:19+09:00"
+        "resets_at": "2026-12-06T14:55:20+09:00"
       },
       "weekly": {
         "used_percent": 60.0,
@@ -41,7 +41,7 @@
       },
       "reset_count": 2,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-06T12:32:01+09:00",
+      "as_of": "2026-12-06T12:42:43+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-13T06:28:44+09:00",
       "day_track": {
@@ -55,7 +55,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-06T12:32:01+09:00",
+      "as_of": "2026-12-06T12:42:43+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -100,7 +100,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-06T17:32:04+09:00",
+            "resets_at": "2026-12-06T17:42:46+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
@@ -122,7 +122,7 @@
           "weekly": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-13T12:32:04+09:00",
+            "resets_at": "2026-12-13T12:42:46+09:00",
             "prompts": 97,
             "steps": 1051,
             "input_tokens": 26050188,
@@ -132,7 +132,7 @@
           },
           "last_used_at": "2026-12-05T21:36:43+09:00",
           "day_track": {
-            "week_start": "2026-12-06T12:32:04+09:00",
+            "week_start": "2026-12-06T12:42:46+09:00",
             "day_start_used": {
               "1": 0.0
             },
