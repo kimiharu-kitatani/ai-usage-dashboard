@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-06T11:50:18+09:00",
+  "fetched_at": "2026-12-06T12:02:41+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 36.0,
+        "used_percent": 37.0,
         "resets_at": "2026-12-06T14:50:00+09:00"
       },
       "weekly": {
@@ -13,7 +13,7 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-06T11:39:59+09:00",
+      "as_of": "2026-12-06T11:50:10+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -37,15 +37,15 @@
       },
       "weekly": {
         "used_percent": 60.0,
-        "resets_at": "2026-12-10T16:40:44+09:00"
+        "resets_at": "2026-12-10T16:40:45+09:00"
       },
       "reset_count": 2,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-06T11:50:10+09:00",
+      "as_of": "2026-12-06T12:02:32+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-13T06:28:44+09:00",
       "day_track": {
-        "week_start": "2026-12-03T16:40:44+09:00",
+        "week_start": "2026-12-03T16:40:45+09:00",
         "day_start_used": {
           "1": 0.0,
           "2": 29.0,
@@ -55,7 +55,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-06T11:50:10+09:00",
+      "as_of": "2026-12-06T12:02:32+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -100,7 +100,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-06T16:50:13+09:00",
+            "resets_at": "2026-12-06T17:02:35+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
@@ -122,7 +122,7 @@
           "weekly": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-13T11:50:13+09:00",
+            "resets_at": "2026-12-13T12:02:35+09:00",
             "prompts": 97,
             "steps": 1051,
             "input_tokens": 26050188,
@@ -132,7 +132,7 @@
           },
           "last_used_at": "2026-12-05T21:36:43+09:00",
           "day_track": {
-            "week_start": "2026-12-06T11:50:13+09:00",
+            "week_start": "2026-12-06T12:02:35+09:00",
             "day_start_used": {
               "1": 0.0
             },
