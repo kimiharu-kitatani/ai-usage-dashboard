@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-10T15:15:02+09:00",
+  "fetched_at": "2026-12-10T15:29:03+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 14.0,
+        "used_percent": 27.0,
         "resets_at": "2026-12-10T19:00:00+09:00"
       },
       "weekly": {
-        "used_percent": 55.0,
+        "used_percent": 57.0,
         "resets_at": "2026-12-14T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-10T15:04:06+09:00",
+      "as_of": "2026-12-10T15:14:54+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -24,7 +24,7 @@
           "3": 30.0,
           "4": 40.0
         },
-        "last_weekly_used": 55.0
+        "last_weekly_used": 57.0
       }
     },
     "codex": {
@@ -38,7 +38,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-10T15:14:54+09:00",
+      "as_of": "2026-12-10T15:28:57+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -52,7 +52,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-10T15:14:54+09:00",
+      "as_of": "2026-12-10T15:28:57+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -61,11 +61,11 @@
           "remain_percent": null,
           "resets_at": null,
           "prompts": 23,
-          "steps": 325,
-          "input_tokens": 6949775,
-          "output_tokens": 484492,
-          "cache_read_tokens": 78537503,
-          "total_tokens": 7434267
+          "steps": 288,
+          "input_tokens": 6753432,
+          "output_tokens": 431024,
+          "cache_read_tokens": 69714124,
+          "total_tokens": 7184456
         },
         "today": {
           "used_percent": null,
@@ -99,11 +99,11 @@
             "remain_percent": 100.0,
             "resets_at": "2026-12-10T20:04:36+09:00",
             "prompts": 23,
-            "steps": 325,
-            "input_tokens": 6949775,
-            "output_tokens": 484492,
-            "cache_read_tokens": 78537503,
-            "total_tokens": 7434267
+            "steps": 288,
+            "input_tokens": 6753432,
+            "output_tokens": 431024,
+            "cache_read_tokens": 69714124,
+            "total_tokens": 7184456
           },
           "today": {
             "used_percent": null,
