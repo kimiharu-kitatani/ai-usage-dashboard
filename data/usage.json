@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-12T05:38:20+09:00",
+  "fetched_at": "2026-12-12T05:50:14+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": null,
-        "resets_at": null
+        "used_percent": 2.0,
+        "resets_at": "2026-12-12T10:30:00+09:00"
       },
       "weekly": {
-        "used_percent": 44.0,
+        "used_percent": 45.0,
         "resets_at": "2026-12-14T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-12T04:57:47+09:00",
-      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
+      "as_of": "2026-12-12T05:38:11+09:00",
+      "error": null,
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-12-07T09:00:00+09:00",
@@ -25,13 +25,13 @@
           "4": 40.0,
           "5": 79.0
         },
-        "last_weekly_used": 44.0
+        "last_weekly_used": 45.0
       }
     },
     "codex": {
       "five_hour": {
         "used_percent": 0.0,
-        "resets_at": "2026-12-12T10:38:11+09:00"
+        "resets_at": "2026-12-12T10:50:05+09:00"
       },
       "weekly": {
         "used_percent": 77.0,
@@ -39,7 +39,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-12T05:38:12+09:00",
+      "as_of": "2026-12-12T05:50:05+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -55,7 +55,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-12T05:38:12+09:00",
+      "as_of": "2026-12-12T05:50:05+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -100,7 +100,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-12T10:38:17+09:00",
+            "resets_at": "2026-12-12T10:50:11+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
