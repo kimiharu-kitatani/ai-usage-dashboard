@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-12T12:57:17+09:00",
+  "fetched_at": "2026-12-12T13:13:44+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -32,31 +32,27 @@
     "codex": {
       "five_hour": {
         "used_percent": 0.0,
-        "resets_at": "2026-12-12T17:57:06+09:00"
+        "resets_at": "2026-12-12T18:13:37+09:00"
       },
       "weekly": {
-        "used_percent": 80.0,
-        "resets_at": "2026-12-14T19:41:08+09:00"
+        "used_percent": 0.0,
+        "resets_at": "2026-12-19T13:13:37+09:00"
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-12T12:57:06+09:00",
+      "as_of": "2026-12-12T13:13:38+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
-        "week_start": "2026-12-07T19:41:08+09:00",
+        "week_start": "2026-12-12T13:13:37+09:00",
         "day_start_used": {
-          "1": 0.0,
-          "2": 32.0,
-          "3": 51.0,
-          "4": 58.0,
-          "5": 77.0
+          "1": 0.0
         },
-        "last_weekly_used": 80.0
+        "last_weekly_used": 0.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-12T12:57:06+09:00",
+      "as_of": "2026-12-12T13:13:38+09:00",
       "source": "agy -p /usage",
       "current_model": "Claude Sonnet 5.5 (Medium)",
       "totals": {
@@ -101,7 +97,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-12T17:57:12+09:00",
+            "resets_at": "2026-12-12T18:13:43+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
