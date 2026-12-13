@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-12T18:50:26+09:00",
+  "fetched_at": "2026-12-14T00:48:27+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 20.0,
-        "resets_at": "2026-12-12T22:30:00+09:00"
+        "used_percent": 7.0,
+        "resets_at": "2026-12-14T05:40:00+09:00"
       },
       "weekly": {
-        "used_percent": 67.0,
+        "used_percent": 68.0,
         "resets_at": "2026-12-14T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-12T18:22:31+09:00",
+      "as_of": "2026-12-14T00:48:07+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -24,70 +24,72 @@
           "3": 30.0,
           "4": 40.0,
           "5": 79.0,
-          "6": 51.0
+          "6": 51.0,
+          "7": 67.0
         },
-        "last_weekly_used": 67.0
+        "last_weekly_used": 68.0
       }
     },
     "codex": {
       "five_hour": {
-        "used_percent": 100.0,
-        "resets_at": "2026-12-12T19:05:00+09:00"
+        "used_percent": 0.0,
+        "resets_at": "2026-12-14T05:48:10+09:00"
       },
       "weekly": {
         "used_percent": 16.0,
-        "resets_at": "2026-12-19T14:05:00+09:00"
+        "resets_at": "2026-12-19T14:05:01+09:00"
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-12T18:50:19+09:00",
+      "as_of": "2026-12-14T00:48:10+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
-        "week_start": "2026-12-12T14:05:00+09:00",
+        "week_start": "2026-12-12T14:05:01+09:00",
         "day_start_used": {
-          "1": 0.0
+          "1": 0.0,
+          "2": 16.0
         },
         "last_weekly_used": 16.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-12T18:50:19+09:00",
+      "as_of": "2026-12-14T00:48:10+09:00",
       "source": "agy -p /usage",
-      "current_model": "Gemini 4 Neon (XHigh)",
+      "current_model": "Claude Sonnet 5.5 (Medium)",
       "totals": {
         "five_hour": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 0,
-          "steps": 1,
-          "input_tokens": 2569,
-          "output_tokens": 369,
-          "cache_read_tokens": 351827,
-          "total_tokens": 2938
+          "prompts": 2,
+          "steps": 3,
+          "input_tokens": 485191,
+          "output_tokens": 415,
+          "cache_read_tokens": 17056,
+          "total_tokens": 485606
         },
         "today": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
           "prompts": 2,
-          "steps": 32,
-          "input_tokens": 1533207,
-          "output_tokens": 20663,
-          "cache_read_tokens": 10323185,
-          "total_tokens": 1553870
+          "steps": 3,
+          "input_tokens": 485191,
+          "output_tokens": 415,
+          "cache_read_tokens": 17056,
+          "total_tokens": 485606
         },
         "weekly": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 125,
-          "steps": 1324,
-          "input_tokens": 32244414,
-          "output_tokens": 1892942,
-          "cache_read_tokens": 275305541,
-          "total_tokens": 34137356
+          "prompts": 107,
+          "steps": 1056,
+          "input_tokens": 25986224,
+          "output_tokens": 1519117,
+          "cache_read_tokens": 215208038,
+          "total_tokens": 27505341
         }
       },
       "models": [
@@ -97,98 +99,88 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-12T23:45:48+09:00",
-            "prompts": 0,
-            "steps": 1,
-            "input_tokens": 2569,
-            "output_tokens": 369,
-            "cache_read_tokens": 351827,
-            "total_tokens": 2938
+            "resets_at": "2026-12-14T05:45:55+09:00",
+            "prompts": 1,
+            "steps": 2,
+            "input_tokens": 20947,
+            "output_tokens": 320,
+            "cache_read_tokens": 17056,
+            "total_tokens": 21267
           },
           "today": {
             "used_percent": null,
             "remain_percent": null,
             "resets_at": null,
             "prompts": 1,
-            "steps": 19,
-            "input_tokens": 757348,
-            "output_tokens": 15540,
-            "cache_read_tokens": 6048249,
-            "total_tokens": 772888
+            "steps": 2,
+            "input_tokens": 20947,
+            "output_tokens": 320,
+            "cache_read_tokens": 17056,
+            "total_tokens": 21267
           },
           "weekly": {
-            "used_percent": 83.0,
-            "remain_percent": 17.0,
-            "resets_at": "2026-12-13T22:05:17+09:00",
-            "prompts": 110,
-            "steps": 1258,
-            "input_tokens": 30778067,
-            "output_tokens": 1836214,
-            "cache_read_tokens": 265677137,
-            "total_tokens": 32614281
+            "used_percent": 0.0,
+            "remain_percent": 100.0,
+            "resets_at": "2026-12-20T22:05:17+09:00",
+            "prompts": 93,
+            "steps": 991,
+            "input_tokens": 24072403,
+            "output_tokens": 1462410,
+            "cache_read_tokens": 205608583,
+            "total_tokens": 25534813
           },
-          "last_used_at": "2026-12-12T13:50:28+09:00",
+          "last_used_at": "2026-12-14T00:45:59+09:00",
           "day_track": {
-            "week_start": "2026-12-06T22:05:17+09:00",
+            "week_start": "2026-12-13T22:05:17+09:00",
             "day_start_used": {
-              "1": 0.0,
-              "2": 9.0,
-              "3": 14.0,
-              "4": 42.0,
-              "5": 81.0,
-              "6": 81.0
+              "1": 0.0
             },
-            "last_weekly_used": 83.0
+            "last_weekly_used": 0.0
           }
         },
         {
           "key": "agy_claude_and_gpt_models",
           "name": "Claude and GPT models",
           "five_hour": {
-            "used_percent": null,
-            "remain_percent": null,
-            "resets_at": null,
-            "prompts": 0,
-            "steps": 0,
-            "input_tokens": 0,
-            "output_tokens": 0,
+            "used_percent": 46.0,
+            "remain_percent": 54.0,
+            "resets_at": "2026-12-14T05:46:24+09:00",
+            "prompts": 1,
+            "steps": 1,
+            "input_tokens": 464244,
+            "output_tokens": 95,
             "cache_read_tokens": 0,
-            "total_tokens": 0
+            "total_tokens": 464339
           },
           "today": {
             "used_percent": null,
             "remain_percent": null,
             "resets_at": null,
             "prompts": 1,
-            "steps": 13,
-            "input_tokens": 775859,
-            "output_tokens": 5123,
-            "cache_read_tokens": 4274936,
-            "total_tokens": 780982
+            "steps": 1,
+            "input_tokens": 464244,
+            "output_tokens": 95,
+            "cache_read_tokens": 0,
+            "total_tokens": 464339
           },
           "weekly": {
-            "used_percent": 100.0,
-            "remain_percent": 0.0,
-            "resets_at": "2026-12-13T22:50:04+09:00",
-            "prompts": 15,
-            "steps": 66,
-            "input_tokens": 1466347,
-            "output_tokens": 56728,
-            "cache_read_tokens": 9628404,
-            "total_tokens": 1523075
+            "used_percent": 23.0,
+            "remain_percent": 77.0,
+            "resets_at": "2026-12-21T00:46:24+09:00",
+            "prompts": 14,
+            "steps": 65,
+            "input_tokens": 1913821,
+            "output_tokens": 56707,
+            "cache_read_tokens": 9599455,
+            "total_tokens": 1970528
           },
-          "last_used_at": "2026-12-12T13:22:13+09:00",
+          "last_used_at": "2026-12-14T00:46:13+09:00",
           "day_track": {
-            "week_start": "2026-12-06T22:50:04+09:00",
+            "week_start": "2026-12-14T00:46:24+09:00",
             "day_start_used": {
-              "1": 0.0,
-              "2": 1.0,
-              "3": 55.0,
-              "4": 55.0,
-              "5": 55.0,
-              "6": 55.0
+              "1": 0.0
             },
-            "last_weekly_used": 100.0
+            "last_weekly_used": 23.0
           }
         }
       ],
