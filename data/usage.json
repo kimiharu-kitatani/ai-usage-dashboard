@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-15T01:51:27+09:00",
+  "fetched_at": "2026-12-15T02:06:16+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -26,16 +26,16 @@
     },
     "codex": {
       "five_hour": {
-        "used_percent": 23.0,
+        "used_percent": 80.0,
         "resets_at": "2026-12-15T06:50:00+09:00"
       },
       "weekly": {
-        "used_percent": 66.0,
+        "used_percent": 75.0,
         "resets_at": "2026-12-19T14:05:00+09:00"
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-15T01:51:11+09:00",
+      "as_of": "2026-12-15T02:06:04+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -45,11 +45,11 @@
           "2": 16.0,
           "3": 42.0
         },
-        "last_weekly_used": 66.0
+        "last_weekly_used": 75.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-15T01:51:11+09:00",
+      "as_of": "2026-12-15T02:06:04+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -94,7 +94,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-15T06:51:18+09:00",
+            "resets_at": "2026-12-15T07:06:09+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
