@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-15T08:31:52+09:00",
+  "fetched_at": "2026-12-15T08:45:27+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -26,16 +26,16 @@
     },
     "codex": {
       "five_hour": {
-        "used_percent": 2.0,
-        "resets_at": "2026-12-15T13:29:58+09:00"
+        "used_percent": 20.0,
+        "resets_at": "2026-12-15T13:29:57+09:00"
       },
       "weekly": {
-        "used_percent": 78.0,
+        "used_percent": 81.0,
         "resets_at": "2026-12-19T14:05:00+09:00"
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-15T08:31:37+09:00",
+      "as_of": "2026-12-15T08:45:15+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -45,11 +45,11 @@
           "2": 16.0,
           "3": 42.0
         },
-        "last_weekly_used": 78.0
+        "last_weekly_used": 81.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-15T08:31:37+09:00",
+      "as_of": "2026-12-15T08:45:15+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -79,12 +79,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 114,
-          "steps": 1235,
-          "input_tokens": 29814483,
-          "output_tokens": 1838342,
-          "cache_read_tokens": 270412657,
-          "total_tokens": 31652825
+          "prompts": 110,
+          "steps": 1221,
+          "input_tokens": 29627591,
+          "output_tokens": 1821190,
+          "cache_read_tokens": 268723387,
+          "total_tokens": 31448781
         }
       },
       "models": [
@@ -94,7 +94,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-15T13:31:45+09:00",
+            "resets_at": "2026-12-15T13:45:19+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
@@ -163,12 +163,12 @@
             "used_percent": 50.0,
             "remain_percent": 50.0,
             "resets_at": "2026-12-21T00:46:24+09:00",
-            "prompts": 9,
-            "steps": 40,
-            "input_tokens": 2088322,
-            "output_tokens": 33827,
-            "cache_read_tokens": 8580557,
-            "total_tokens": 2122149
+            "prompts": 5,
+            "steps": 26,
+            "input_tokens": 1901430,
+            "output_tokens": 16675,
+            "cache_read_tokens": 6891287,
+            "total_tokens": 1918105
           },
           "last_used_at": "2026-12-14T02:23:47+09:00",
           "day_track": {
