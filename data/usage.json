@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-15T15:46:05+09:00",
+  "fetched_at": "2026-12-15T18:48:14+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -27,16 +27,16 @@
     },
     "codex": {
       "five_hour": {
-        "used_percent": 23.0,
+        "used_percent": 28.0,
         "resets_at": "2026-12-15T20:42:18+09:00"
       },
       "weekly": {
-        "used_percent": 87.0,
+        "used_percent": 88.0,
         "resets_at": "2026-12-19T14:05:00+09:00"
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-15T15:45:59+09:00",
+      "as_of": "2026-12-15T18:48:06+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -47,11 +47,11 @@
           "3": 42.0,
           "4": 83.0
         },
-        "last_weekly_used": 87.0
+        "last_weekly_used": 88.0
       }
     },
     "antigravity": {
-      "as_of": "2026-12-15T15:45:59+09:00",
+      "as_of": "2026-12-15T18:48:06+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Hydrogen (Medium)",
       "totals": {
@@ -59,12 +59,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 9,
-          "steps": 122,
-          "input_tokens": 788907,
-          "output_tokens": 82897,
-          "cache_read_tokens": 14532451,
-          "total_tokens": 871804
+          "prompts": 1,
+          "steps": 14,
+          "input_tokens": 373075,
+          "output_tokens": 8148,
+          "cache_read_tokens": 2023351,
+          "total_tokens": 381223
         },
         "today": {
           "used_percent": null,
@@ -94,15 +94,15 @@
           "key": "agy_gemini_models",
           "name": "Gemini Models",
           "five_hour": {
-            "used_percent": 10.0,
-            "remain_percent": 90.0,
-            "resets_at": "2026-12-15T16:55:58+09:00",
-            "prompts": 9,
-            "steps": 122,
-            "input_tokens": 788907,
-            "output_tokens": 82897,
-            "cache_read_tokens": 14532451,
-            "total_tokens": 871804
+            "used_percent": 0.0,
+            "remain_percent": 100.0,
+            "resets_at": "2026-12-15T23:48:11+09:00",
+            "prompts": 1,
+            "steps": 14,
+            "input_tokens": 373075,
+            "output_tokens": 8148,
+            "cache_read_tokens": 2023351,
+            "total_tokens": 381223
           },
           "today": {
             "used_percent": null,
