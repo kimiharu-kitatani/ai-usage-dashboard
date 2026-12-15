@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-15T10:05:31+09:00",
+  "fetched_at": "2026-12-15T11:54:40+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -36,7 +36,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-15T10:05:11+09:00",
+      "as_of": "2026-12-15T11:54:24+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -50,7 +50,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-15T10:05:11+09:00",
+      "as_of": "2026-12-15T11:54:24+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (XHigh)",
       "totals": {
@@ -80,12 +80,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 102,
-          "steps": 1182,
-          "input_tokens": 28506774,
-          "output_tokens": 1761247,
-          "cache_read_tokens": 263220753,
-          "total_tokens": 30268021
+          "prompts": 100,
+          "steps": 1173,
+          "input_tokens": 28246080,
+          "output_tokens": 1755829,
+          "cache_read_tokens": 261332549,
+          "total_tokens": 30001909
         }
       },
       "models": [
@@ -95,7 +95,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-15T15:05:18+09:00",
+            "resets_at": "2026-12-15T16:54:31+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
@@ -118,12 +118,12 @@
             "used_percent": 14.0,
             "remain_percent": 86.0,
             "resets_at": "2026-12-20T22:05:17+09:00",
-            "prompts": 99,
-            "steps": 1164,
-            "input_tokens": 26776630,
-            "output_tokens": 1753520,
-            "cache_read_tokens": 257540072,
-            "total_tokens": 28530150
+            "prompts": 97,
+            "steps": 1155,
+            "input_tokens": 26515936,
+            "output_tokens": 1748102,
+            "cache_read_tokens": 255651868,
+            "total_tokens": 28264038
           },
           "last_used_at": "2026-12-14T15:41:22+09:00",
           "day_track": {
