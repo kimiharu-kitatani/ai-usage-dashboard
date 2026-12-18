@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-19T02:45:47+09:00",
+  "fetched_at": "2026-12-19T02:57:51+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 3.0,
+        "used_percent": 6.0,
         "resets_at": "2026-12-19T07:10:00+09:00"
       },
       "weekly": {
@@ -13,7 +13,7 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-19T02:35:07+09:00",
+      "as_of": "2026-12-19T02:45:39+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -39,7 +39,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-19T02:45:38+09:00",
+      "as_of": "2026-12-19T02:57:36+09:00",
       "error": "app-server は応答しましたが 5h/週 の枠が含まれていません / session log: セッションログに rate_limits がありません",
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -54,7 +54,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-19T02:45:39+09:00",
+      "as_of": "2026-12-19T02:57:38+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini 4 Neon (Medium)",
       "totals": {
@@ -62,34 +62,34 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 5,
-          "steps": 62,
-          "input_tokens": 315482,
-          "output_tokens": 98115,
-          "cache_read_tokens": 3466716,
-          "total_tokens": 413597
+          "prompts": 6,
+          "steps": 65,
+          "input_tokens": 333923,
+          "output_tokens": 111589,
+          "cache_read_tokens": 3671011,
+          "total_tokens": 445512
         },
         "today": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 5,
-          "steps": 62,
-          "input_tokens": 315482,
-          "output_tokens": 98115,
-          "cache_read_tokens": 3466716,
-          "total_tokens": 413597
+          "prompts": 6,
+          "steps": 65,
+          "input_tokens": 333923,
+          "output_tokens": 111589,
+          "cache_read_tokens": 3671011,
+          "total_tokens": 445512
         },
         "weekly": {
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 239,
-          "steps": 2136,
-          "input_tokens": 18522014,
-          "output_tokens": 2028875,
-          "cache_read_tokens": 238644645,
-          "total_tokens": 20550889
+          "prompts": 240,
+          "steps": 2139,
+          "input_tokens": 18540455,
+          "output_tokens": 2042349,
+          "cache_read_tokens": 238848940,
+          "total_tokens": 20582804
         }
       },
       "models": [
@@ -97,39 +97,39 @@
           "key": "agy_gemini_models",
           "name": "Gemini Models",
           "five_hour": {
-            "used_percent": 9.0,
-            "remain_percent": 91.0,
+            "used_percent": 10.0,
+            "remain_percent": 90.0,
             "resets_at": "2026-12-19T07:12:01+09:00",
-            "prompts": 5,
-            "steps": 62,
-            "input_tokens": 315482,
-            "output_tokens": 98115,
-            "cache_read_tokens": 3466716,
-            "total_tokens": 413597
+            "prompts": 6,
+            "steps": 65,
+            "input_tokens": 333923,
+            "output_tokens": 111589,
+            "cache_read_tokens": 3671011,
+            "total_tokens": 445512
           },
           "today": {
             "used_percent": null,
             "remain_percent": null,
             "resets_at": null,
-            "prompts": 5,
-            "steps": 62,
-            "input_tokens": 315482,
-            "output_tokens": 98115,
-            "cache_read_tokens": 3466716,
-            "total_tokens": 413597
+            "prompts": 6,
+            "steps": 65,
+            "input_tokens": 333923,
+            "output_tokens": 111589,
+            "cache_read_tokens": 3671011,
+            "total_tokens": 445512
           },
           "weekly": {
             "used_percent": 59.0,
             "remain_percent": 41.0,
             "resets_at": "2026-12-20T22:05:17+09:00",
-            "prompts": 236,
-            "steps": 2118,
-            "input_tokens": 16791870,
-            "output_tokens": 2021148,
-            "cache_read_tokens": 232963964,
-            "total_tokens": 18813018
+            "prompts": 237,
+            "steps": 2121,
+            "input_tokens": 16810311,
+            "output_tokens": 2034622,
+            "cache_read_tokens": 233168259,
+            "total_tokens": 18844933
           },
-          "last_used_at": "2026-12-19T02:44:01+09:00",
+          "last_used_at": "2026-12-19T02:55:03+09:00",
           "day_track": {
             "week_start": "2026-12-13T22:05:17+09:00",
             "day_start_used": {
