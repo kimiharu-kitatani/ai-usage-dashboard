@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-19T07:29:30+09:00",
+  "fetched_at": "2026-12-19T12:18:12+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 2.0,
-        "resets_at": "2026-12-19T12:10:00+09:00"
+        "used_percent": null,
+        "resets_at": null
       },
       "weekly": {
         "used_percent": 53.0,
@@ -13,8 +13,8 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-19T07:15:19+09:00",
-      "error": null,
+      "as_of": "2026-12-19T07:29:22+09:00",
+      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-12-14T09:00:00+09:00",
@@ -23,7 +23,8 @@
           "2": 16.0,
           "3": 20.0,
           "4": 28.0,
-          "5": 35.0
+          "5": 35.0,
+          "6": 53.0
         },
         "last_weekly_used": 53.0
       }
@@ -39,7 +40,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-19T07:29:22+09:00",
+      "as_of": "2026-12-19T12:17:54+09:00",
       "error": "app-server は応答しましたが 5h/週 の枠が含まれていません / session log: セッションログに rate_limits がありません",
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -54,7 +55,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-19T07:29:22+09:00",
+      "as_of": "2026-12-19T12:17:56+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Hydrogen (Medium)",
       "totals": {
@@ -62,12 +63,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 62,
-          "steps": 317,
-          "input_tokens": 1874624,
-          "output_tokens": 392934,
-          "cache_read_tokens": 99106270,
-          "total_tokens": 2267558
+          "prompts": 3,
+          "steps": 15,
+          "input_tokens": 40181,
+          "output_tokens": 7706,
+          "cache_read_tokens": 842973,
+          "total_tokens": 47887
         },
         "today": {
           "used_percent": null,
@@ -97,15 +98,15 @@
           "key": "agy_gemini_models",
           "name": "Gemini Models",
           "five_hour": {
-            "used_percent": 1.0,
-            "remain_percent": 99.0,
-            "resets_at": "2026-12-19T12:12:01+09:00",
-            "prompts": 57,
-            "steps": 291,
-            "input_tokens": 1436394,
-            "output_tokens": 352494,
-            "cache_read_tokens": 88594126,
-            "total_tokens": 1788888
+            "used_percent": 0.0,
+            "remain_percent": 100.0,
+            "resets_at": "2026-12-19T17:12:01+09:00",
+            "prompts": 3,
+            "steps": 15,
+            "input_tokens": 40181,
+            "output_tokens": 7706,
+            "cache_read_tokens": 842973,
+            "total_tokens": 47887
           },
           "today": {
             "used_percent": null,
@@ -150,12 +151,12 @@
             "used_percent": null,
             "remain_percent": null,
             "resets_at": null,
-            "prompts": 5,
-            "steps": 26,
-            "input_tokens": 438230,
-            "output_tokens": 40440,
-            "cache_read_tokens": 10512144,
-            "total_tokens": 478670
+            "prompts": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "total_tokens": 0
           },
           "today": {
             "used_percent": null,
