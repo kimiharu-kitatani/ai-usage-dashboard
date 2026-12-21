@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-21T20:05:25+09:00",
+  "fetched_at": "2026-12-21T20:50:43+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -34,9 +34,9 @@
         "resets_at": null
       },
       "reset_count": 1,
-      "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-21T20:05:16+09:00",
-      "error": "app-server は応答しましたが 5h/週 の枠が含まれていません / session log: セッションログに rate_limits がありません",
+      "source": "codex session log (最後に Codex を使った時点の値)",
+      "as_of": "2026-12-21T20:50:28+09:00",
+      "error": "app-server は応答しましたが 5h/週 の枠が含まれていません",
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
         "week_start": "2026-12-12T14:05:00+09:00",
@@ -50,7 +50,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-21T20:05:16+09:00",
+      "as_of": "2026-12-21T20:50:34+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Helium (Medium)",
       "totals": {
@@ -58,12 +58,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 12,
-          "steps": 45,
-          "input_tokens": 458976,
-          "output_tokens": 46947,
-          "cache_read_tokens": 1612759,
-          "total_tokens": 505923
+          "prompts": 3,
+          "steps": 16,
+          "input_tokens": 146495,
+          "output_tokens": 17326,
+          "cache_read_tokens": 553010,
+          "total_tokens": 163821
         },
         "today": {
           "used_percent": null,
@@ -95,13 +95,13 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-22T01:05:20+09:00",
-            "prompts": 8,
-            "steps": 24,
-            "input_tokens": 290993,
-            "output_tokens": 31199,
-            "cache_read_tokens": 676101,
-            "total_tokens": 322192
+            "resets_at": "2026-12-22T01:50:38+09:00",
+            "prompts": 3,
+            "steps": 16,
+            "input_tokens": 146495,
+            "output_tokens": 17326,
+            "cache_read_tokens": 553010,
+            "total_tokens": 163821
           },
           "today": {
             "used_percent": null,
@@ -138,15 +138,15 @@
           "key": "agy_claude_and_gpt_models",
           "name": "Claude and GPT models",
           "five_hour": {
-            "used_percent": 30.0,
-            "remain_percent": 70.0,
-            "resets_at": "2026-12-21T20:10:04+09:00",
-            "prompts": 4,
-            "steps": 21,
-            "input_tokens": 167983,
-            "output_tokens": 15748,
-            "cache_read_tokens": 936658,
-            "total_tokens": 183731
+            "used_percent": 0.0,
+            "remain_percent": 100.0,
+            "resets_at": null,
+            "prompts": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "total_tokens": 0
           },
           "today": {
             "used_percent": null,
