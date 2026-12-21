@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-21T21:37:57+09:00",
+  "fetched_at": "2026-12-21T21:51:32+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 17.0,
+        "used_percent": 19.0,
         "resets_at": "2026-12-22T00:20:00+09:00"
       },
       "weekly": {
@@ -13,7 +13,7 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-21T21:37:46+09:00",
+      "as_of": "2026-12-21T21:51:21+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -50,7 +50,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-21T21:37:49+09:00",
+      "as_of": "2026-12-21T21:51:24+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Helium (Medium)",
       "totals": {
@@ -58,12 +58,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 1,
-          "steps": 14,
-          "input_tokens": 100867,
-          "output_tokens": 10518,
-          "cache_read_tokens": 512587,
-          "total_tokens": 111385
+          "prompts": 0,
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
         },
         "today": {
           "used_percent": null,
@@ -95,13 +95,13 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-22T02:37:53+09:00",
-            "prompts": 1,
-            "steps": 14,
-            "input_tokens": 100867,
-            "output_tokens": 10518,
-            "cache_read_tokens": 512587,
-            "total_tokens": 111385
+            "resets_at": "2026-12-22T02:51:28+09:00",
+            "prompts": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "total_tokens": 0
           },
           "today": {
             "used_percent": null,
