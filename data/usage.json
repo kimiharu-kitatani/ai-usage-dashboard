@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-21T19:30:07+09:00",
+  "fetched_at": "2026-12-21T20:05:25+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": null,
-        "resets_at": null
+        "used_percent": 6.0,
+        "resets_at": "2026-12-22T00:20:00+09:00"
       },
       "weekly": {
         "used_percent": 3.0,
@@ -13,8 +13,8 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-21T16:01:25+09:00",
-      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
+      "as_of": "2026-12-21T20:05:11+09:00",
+      "error": null,
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-12-21T09:00:00+09:00",
@@ -35,7 +35,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-21T19:29:46+09:00",
+      "as_of": "2026-12-21T20:05:16+09:00",
       "error": "app-server は応答しましたが 5h/週 の枠が含まれていません / session log: セッションログに rate_limits がありません",
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -50,7 +50,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-21T19:29:47+09:00",
+      "as_of": "2026-12-21T20:05:16+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Helium (Medium)",
       "totals": {
@@ -58,12 +58,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 16,
-          "steps": 63,
-          "input_tokens": 838084,
-          "output_tokens": 65350,
-          "cache_read_tokens": 3395347,
-          "total_tokens": 903434
+          "prompts": 12,
+          "steps": 45,
+          "input_tokens": 458976,
+          "output_tokens": 46947,
+          "cache_read_tokens": 1612759,
+          "total_tokens": 505923
         },
         "today": {
           "used_percent": null,
@@ -95,13 +95,13 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-22T00:29:54+09:00",
-            "prompts": 12,
-            "steps": 42,
-            "input_tokens": 670101,
-            "output_tokens": 49602,
-            "cache_read_tokens": 2458689,
-            "total_tokens": 719703
+            "resets_at": "2026-12-22T01:05:20+09:00",
+            "prompts": 8,
+            "steps": 24,
+            "input_tokens": 290993,
+            "output_tokens": 31199,
+            "cache_read_tokens": 676101,
+            "total_tokens": 322192
           },
           "today": {
             "used_percent": null,
