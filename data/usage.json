@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-23T13:41:32+09:00",
+  "fetched_at": "2026-12-23T13:52:24+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": null,
-        "resets_at": null
+        "used_percent": 2.0,
+        "resets_at": "2026-12-23T18:40:00+09:00"
       },
       "weekly": {
         "used_percent": 12.0,
@@ -13,8 +13,8 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-22T20:45:19+09:00",
-      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
+      "as_of": "2026-12-23T13:40:57+09:00",
+      "error": null,
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-12-21T09:00:00+09:00",
@@ -37,7 +37,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-23T13:41:01+09:00",
+      "as_of": "2026-12-23T13:52:03+09:00",
       "error": "app-server は応答しましたが 5h/週 の枠が含まれていません / session log: セッションログに rate_limits がありません",
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -52,7 +52,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-23T13:41:02+09:00",
+      "as_of": "2026-12-23T13:52:05+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Helium (Medium)",
       "totals": {
@@ -95,9 +95,9 @@
           "key": "agy_gemini_models",
           "name": "Gemini Models",
           "five_hour": {
-            "used_percent": 0.0,
-            "remain_percent": 100.0,
-            "resets_at": "2026-12-23T18:41:10+09:00",
+            "used_percent": 1.0,
+            "remain_percent": 99.0,
+            "resets_at": "2026-12-23T18:41:46+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
@@ -117,8 +117,8 @@
             "total_tokens": 0
           },
           "weekly": {
-            "used_percent": 23.0,
-            "remain_percent": 77.0,
+            "used_percent": 24.0,
+            "remain_percent": 76.0,
             "resets_at": "2026-12-27T22:05:17+09:00",
             "prompts": 348,
             "steps": 2608,
@@ -135,7 +135,7 @@
               "2": 5.0,
               "3": 23.0
             },
-            "last_weekly_used": 23.0
+            "last_weekly_used": 24.0
           }
         },
         {
