@@ -895,6 +895,53 @@ class AIUsageApp:
             self.root.quit()
 
 
+QUIT_EVENT = "Local\\AIUsageDashboardWidgetQuit"
+
+
+def quit_event():
+    k = ctypes.windll.kernel32
+    k.CreateEventW.restype = wintypes.HANDLE
+    return k.CreateEventW(None, False, False, QUIT_EVENT)
+
+
+def watch_quit(app):
+    """起動中だけ Ctrl+Shift+R を終了キーにする。Ctrl+Alt+R（ショートカットの --toggle）の終了合図もここで受ける。"""
+    ev = quit_event()
+    k = ctypes.windll.kernel32
+    k.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    k.SetEvent.argtypes = [wintypes.HANDLE]
+
+    force = threading.Event()  # Ctrl+Shift+R は非表示中でも終了
+
+    def hotkey():
+        u = ctypes.windll.user32
+        if not u.RegisterHotKey(None, 1, 0x0002 | 0x0004 | 0x4000, 0x52):  # Ctrl+Shift+R
+            return
+        msg = wintypes.MSG()
+        while u.GetMessageW(ctypes.byref(msg), None, 0, 0) > 0:
+            if msg.message == 0x0312:  # WM_HOTKEY
+                force.set()
+
+    threading.Thread(target=hotkey, daemon=True).start()
+
+    def poll():
+        if force.is_set():
+            app.root.quit()
+            return
+        if k.WaitForSingleObject(ev, 0) == 0:
+            shown = [w for w in app.widgets.values() if w.r.state() != "withdrawn"]
+            if shown:
+                app.root.quit()
+                return
+            for w in app.widgets.values():  # 一時非表示中の Ctrl+Alt+R は再表示
+                if w.hidden_timer_id:
+                    w.r.after_cancel(w.hidden_timer_id)
+                w.unhide()
+        app.root.after(200, poll)
+
+    poll()
+
+
 def single_instance():
     try:
         k = ctypes.windll.kernel32
@@ -919,7 +966,12 @@ if __name__ == "__main__":
             app = AIUsageApp()
             with open(log_file, "a", encoding="utf-8") as lf:
                 lf.write("Starting mainloop...\n")
+            watch_quit(app)
             app.root.mainloop()
+        elif "--toggle" in sys.argv:  # 起動中にもう一度ショートカットを押した → 終了
+            ev = quit_event()
+            ctypes.windll.kernel32.SetEvent.argtypes = [wintypes.HANDLE]
+            ctypes.windll.kernel32.SetEvent(ev)
     except Exception as e:
         with open(log_file, "a", encoding="utf-8") as lf:
             lf.write("EXCEPTION: " + traceback.format_exc() + "\n")
