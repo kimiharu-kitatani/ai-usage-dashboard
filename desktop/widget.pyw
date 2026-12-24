@@ -589,14 +589,12 @@ class ServiceWidget:
                 H += self._summary(key, H, width)
 
         # 右上のボタン
-        # 詳細, まとめ/バラバラ, 更新, 15分非表示, リセットまで非表示, 閉じる
+        # 詳細, まとめ/バラバラ, 更新, 閉じる
         y = PAD + 12
         btns = [
             ("b_det", "▲" if self.detail else "▼", self.toggle, "詳細（展開/折りたたみ）"),
             ("b_mode", "分" if combined else "合", self.app.switch_mode, "バラバラに表示" if combined else "まとめて表示"),
             ("b_rel", self.app.rel_label(), self.app.refresh, "今すぐ取得（Claude・Codex・Antigravity）"),
-            ("b_h15", "15", self.hide_15m, "15分間非表示"),
-            ("b_hrst", "R", self.hide_until_reset, "次回リセットまで非表示"),
             ("b_close", "✕", self.close, "閉じる")
         ]
 
@@ -664,7 +662,11 @@ class ServiceWidget:
         if not text: return
         self.tip = tk.Toplevel(self.r); self.tip.overrideredirect(True); self.tip.attributes("-topmost", True)
         tk.Label(self.tip, text=text, bg="#000000", fg="#ffffff", font=self.fs, padx=4, pady=1, wraplength=240, justify="left").pack()
-        self.tip.geometry(f"+{e.x_root + 8}+{e.y_root + 14}")
+        self.tip.update_idletasks()
+        y = e.y_root - self.tip.winfo_reqheight() - 14  # カーソルの上に出す
+        wa = work_area(self.hwnd())
+        if wa and y < wa[1]: y = e.y_root + 14  # 画面の上端では下に出す
+        self.tip.geometry(f"+{e.x_root + 8}+{y}")
 
     def hide_tip(self):
         if self.tip:
