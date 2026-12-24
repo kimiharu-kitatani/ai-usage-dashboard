@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-25T03:11:23+09:00",
+  "fetched_at": "2026-12-25T08:06:09+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 14.0,
-        "resets_at": "2026-12-25T05:10:00+09:00"
+        "used_percent": null,
+        "resets_at": null
       },
       "weekly": {
         "used_percent": 33.0,
@@ -13,9 +13,9 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-25T03:00:22+09:00",
-      "error": null,
-      "auth_expired": false,
+      "as_of": "2026-12-25T03:11:16+09:00",
+      "error": "Claude Code のログインが切れています。再ログインしてください",
+      "auth_expired": true,
       "day_track": {
         "week_start": "2026-12-21T09:00:00+09:00",
         "day_start_used": {
@@ -29,8 +29,8 @@
     },
     "codex": {
       "five_hour": {
-        "used_percent": 30.0,
-        "resets_at": "2026-12-25T06:58:21+09:00"
+        "used_percent": 0.0,
+        "resets_at": "2026-12-25T13:05:30+09:00"
       },
       "weekly": {
         "used_percent": 16.0,
@@ -38,7 +38,7 @@
       },
       "reset_count": 1,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-25T03:11:15+09:00",
+      "as_of": "2026-12-25T08:05:32+09:00",
       "error": null,
       "reset_count_expires_at": "2026-12-26T14:59:44+09:00",
       "day_track": {
@@ -51,7 +51,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-25T03:11:15+09:00",
+      "as_of": "2026-12-25T08:05:32+09:00",
       "source": "agy -p /usage",
       "current_model": "Claude Sonnet 5.5 (Medium)",
       "totals": {
@@ -59,12 +59,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 42,
-          "steps": 267,
-          "input_tokens": 5966518,
-          "output_tokens": 330566,
-          "cache_read_tokens": 45346354,
-          "total_tokens": 6297084
+          "prompts": 0,
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
         },
         "today": {
           "used_percent": null,
@@ -82,11 +82,11 @@
           "remain_percent": null,
           "resets_at": null,
           "prompts": 349,
-          "steps": 2527,
-          "input_tokens": 22211841,
-          "output_tokens": 2633916,
-          "cache_read_tokens": 293271690,
-          "total_tokens": 24845757
+          "steps": 2508,
+          "input_tokens": 22025800,
+          "output_tokens": 2617220,
+          "cache_read_tokens": 291107326,
+          "total_tokens": 24643020
         }
       },
       "models": [
@@ -96,13 +96,13 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-25T07:35:11+09:00",
-            "prompts": 41,
-            "steps": 257,
-            "input_tokens": 5501882,
-            "output_tokens": 323272,
-            "cache_read_tokens": 41227446,
-            "total_tokens": 5825154
+            "resets_at": "2026-12-25T13:05:45+09:00",
+            "prompts": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "total_tokens": 0
           },
           "today": {
             "used_percent": null,
@@ -120,11 +120,11 @@
             "remain_percent": 47.0,
             "resets_at": "2026-12-27T22:05:17+09:00",
             "prompts": 339,
-            "steps": 2470,
-            "input_tokens": 21140992,
-            "output_tokens": 2570434,
-            "cache_read_tokens": 277703980,
-            "total_tokens": 23711426
+            "steps": 2451,
+            "input_tokens": 20954951,
+            "output_tokens": 2553738,
+            "cache_read_tokens": 275539616,
+            "total_tokens": 23508689
           },
           "last_used_at": "2026-12-25T02:00:39+09:00",
           "day_track": {
@@ -143,15 +143,15 @@
           "key": "agy_claude_and_gpt_models",
           "name": "Claude and GPT models",
           "five_hour": {
-            "used_percent": 66.0,
-            "remain_percent": 34.0,
-            "resets_at": "2026-12-25T07:02:40+09:00",
-            "prompts": 1,
-            "steps": 10,
-            "input_tokens": 464636,
-            "output_tokens": 7294,
-            "cache_read_tokens": 4118908,
-            "total_tokens": 471930
+            "used_percent": 0.0,
+            "remain_percent": 100.0,
+            "resets_at": null,
+            "prompts": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "total_tokens": 0
           },
           "today": {
             "used_percent": null,
