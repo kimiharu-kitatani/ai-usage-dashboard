@@ -202,7 +202,7 @@ def agy_color(name):
 
 def agy_models(data):
     a = ((data or {}).get("services") or {}).get("antigravity") or {}
-    return a, [m for m in (a.get("models") or []) if isinstance(m, dict)]
+    return a, [m for m in (a.get("models") or []) if isinstance(m, dict) and "Claude" not in str(m.get("name") or "")]
 
 def fmt_tok(n):
     n = n or 0
@@ -249,6 +249,7 @@ class ServiceWidget:
         # コンテキストメニュー
         self.m = tk.Menu(self.r, tearoff=0)
         self.m.add_command(label="詳細", command=self.toggle)
+        self.m.add_command(label="バラバラに表示" if key == "all" else "まとめて表示", command=self.app.switch_mode)
         self.m.add_command(label="更新", command=self.app.refresh)
         self.m.add_command(label="15分非表示", command=self.hide_15m)
         self.m.add_command(label="リセットまで非表示", command=self.hide_until_reset)
@@ -352,6 +353,7 @@ class ServiceWidget:
         pass
 
     def keep_bg(self):
+        if not self.r.winfo_exists(): return
         self.sync_bg()
         self.r.after(1500, self.keep_bg)
 
@@ -449,7 +451,7 @@ class ServiceWidget:
                     text, bar_col = "週枠切れ", MUTED
             self.text(bx+bw+6, cy, text, self.fs, bar_col)
 
-    def _detail_rows(self, service, tr, x0, c1, c2, yy, LH, width):
+    def _detail_rows(self, key, service, tr, x0, c1, c2, yy, LH, width):
         """詳細表示の 5h / 今日 / 1w の行"""
         c, fd, fdb = self.c, self.fd, self.fdb
         for wk, wl in WINS:
@@ -487,118 +489,138 @@ class ServiceWidget:
                     px = bx + bw * (100 - min(100.0, max(0.0, wa))) / 100.0
                     c.create_line(px, cy - bh / 2 - 1, px, cy + bh / 2 + 1, fill="#facc15", width=2, tags="daily-limit")
             rem_txt = "不明" if rem is None else f"残り{rem:g}%" + (" 持越" if rem > 100 else "")
-            exhausted = self.key == "antigravity" and wk != "today" and rem == 0
+            exhausted = key == "antigravity" and wk != "today" and rem == 0
             if exhausted:
                 rem_txt, cur_col = "残り0% 使切", PACE_BAD
             end = self.text(bx + bw + 8, cy, rem_txt, fdb, DM if rem is None else cur_col)
             rt = (f"{'日次加算' if wk == 'today' else 'リセット'} {fmt(d)}（{left(d)}）" if d else "リセット 不明")
-            if (self.key == "antigravity" and wk == "five_hour" and rem is None
+            if (key == "antigravity" and wk == "five_hour" and rem is None
                     and remaining_window(service.get("weekly")) == 0):
                 rt = "週枠リセット待ち"
             width = max(width, self.text(max(c2 + 30, end + 8), cy, rt, fd) + PAD + 10); yy += LH
         return yy, width
 
+    def keys(self):
+        return [k for k, _ in SERVICES] if self.key == "all" else [self.key]
+
+    def _title(self, key, top):
+        self.icon(key, PAD + 4, top + PAD + 5)
+        self.text(PAD + 24, top + PAD + 12, dict(SERVICES)[key], self.f)
+
+    def _summary(self, key, top, width):
+        """小表示の1サービス分。使った高さを返す"""
+        c = self.c; x = PAD + 4
+        self._title(key, top)
+        if key != "antigravity":
+            svcs = (self.app.data or {}).get("services", {})
+            self._bars(svcs.get(key) or {}, x, top + PAD + 37, 24)
+            return 108
+        agy, models = agy_models(self.app.data)
+        for n, m in enumerate(models):
+            base = top + PAD + 28 + n * 80
+            if n: c.create_line(PAD + 4, base - 2, width - 4, base - 2, fill=LINE)
+            name = str(m.get("name") or "")
+            c.create_oval(x, base + 3, x + 6, base + 9, fill=agy_color(name), width=0)
+            self.text(x + 10, base + 6, name, self.fs, DM)
+            self._bars(m, x, base + 22, AGY_STEP, agy=True)
+        if not models:
+            self.text(x, top + PAD + 36, ("データなし " + str(agy.get("error") or "")[:30]).strip(), self.fs, MUTED)
+            return 52
+        return 28 + 80 * len(models)
+
+    def _detail(self, key, x0, c1, c2, yy, LH, width):
+        """詳細表示の1サービス分"""
+        c, fd, fdb = self.c, self.fd, self.fdb
+        svcs = (self.app.data or {}).get("services", {})
+        service = svcs.get(key) or {}
+        if key == "antigravity":
+            agy, models = agy_models(self.app.data)
+            cur = str(agy.get("current_model") or "")
+            if cur:
+                width = max(width, self.text(x0 + 8, yy + LH // 2, f"現在: {cur}", fd, DM) + PAD + 10); yy += LH
+            for m in models:
+                name = str(m.get("name") or "")
+                c.create_oval(x0, yy + LH // 2 - 4, x0 + 8, yy + LH // 2 + 4, fill=agy_color(name), width=0)
+                width = max(width, self.text(x0 + 14, yy + LH // 2, name, fdb) + PAD + 10); yy += LH
+                tr = today_quota(m.get("five_hour"), m.get("weekly"))
+                width = max(width, self.text(x0 + 8, yy + LH // 2, today_line(tr), fd, MUTED if tr.get("unknown") else tr["color"]) + PAD + 10); yy += LH
+                yy, width = self._detail_rows(key, m, tr, x0, c1, c2, yy, LH, width)
+            if not models:
+                self.text(x0 + 8, yy + LH // 2, "データなし", fd, MUTED); yy += LH
+            totals = agy.get("totals") or {}
+            parts = []
+            for wk, label in (("today", "今日"), ("weekly", "1週")):
+                t = totals.get(wk)
+                if t: parts.append(f"{label} {t.get('prompts', 0)}回/{t.get('steps', 0)}s ({fmt_tok(t.get('total_tokens'))})")
+            if parts:
+                width = max(width, self.text(x0 + 8, yy + LH // 2, " · ".join(parts), fd, DM) + PAD + 10); yy += LH
+            a = todt(agy.get("as_of"))
+        else:
+            if self.key != "all":
+                self.icon(key, x0, yy + LH // 2 - 7)
+                width = max(width, self.text(x0 + 20, yy + LH // 2, self.name, fdb) + PAD + 10); yy += LH
+            tr = today_quota(service.get("five_hour"), service.get("weekly"))
+            tcol = MUTED if tr.get("unknown") else tr["color"]
+            width = max(width, self.text(x0 + 8, yy + LH // 2, today_line(tr), fd, tcol) + PAD + 10); yy += LH
+            yy, width = self._detail_rows(key, service, tr, x0, c1, c2, yy, LH, width)
+            a = todt(service.get("as_of"))
+            rc = service.get("reset_count")
+            self.text(x0 + 8, yy + LH // 2, "リセット回数 " + ("不明" if rc is None else f"{rc}回"), fd, DM); yy += LH
+
+        old = a and (dt.datetime.now(JST) - a).total_seconds() > 6 * 3600
+        line = f"取得 {fmt(a)}（{ago(a)}）" if a else "取得 不明"
+        if old: line += "  古い値"
+        width = max(width, self.text(x0 + 8, yy + LH // 2, line, fd, "#eab308" if old else DM) + PAD + 10); yy += LH
+        return yy, width
+
     def draw(self):
         c = self.c; c.delete("all"); self._halo = True
-        svcs = (self.app.data or {}).get("services", {})
-        service = svcs.get(self.key) or {}
-
-        H = 108
+        combined = self.key == "all"
         width = 246
-        x = PAD + 4
+        keys = self.keys()
 
-        # アイコンとタイトル
-        self.icon(self.key, x, PAD + 5)
-        self.text(x + 20, PAD + 12, self.name, self.f)
+        # 小表示（まとめ表示の詳細では、同じ内容の小表示を省く）
+        H = 0
+        if not (combined and self.detail):
+            for n, key in enumerate(keys):
+                if n:
+                    c.create_line(PAD + 2, H + 2, width - 4, H + 2, fill=LINE)
+                    H += 4
+                H += self._summary(key, H, width)
 
-        if self.key == "antigravity":
-            agy, models = agy_models(self.app.data)
-            for n, m in enumerate(models):
-                base = PAD + 28 + n * 80
-                if n: c.create_line(PAD + 4, base - 2, width - 4, base - 2, fill=LINE)
-                name = str(m.get("name") or "")
-                c.create_oval(x, base + 3, x + 6, base + 9, fill=agy_color(name), width=0)
-                self.text(x + 10, base + 6, name, self.fs, DM)
-                self._bars(m, x, base + 22, AGY_STEP, agy=True)
-            H = 28 + 80 * len(models)
-            if not models:
-                H = 52
-                self.text(x, PAD + 36, ("データなし " + str(agy.get("error") or "")[:30]).strip(), self.fs, MUTED)
-        else:
-            self._bars(service, x, PAD + 37, 24)
-
-        # 右上の5つのボタン
-        # 1: 詳細, 2: 更新, 3: 15分非表示, 4: リセットまで非表示, 5: 閉じる
+        # 右上のボタン
+        # 詳細, まとめ/バラバラ, 更新, 15分非表示, リセットまで非表示, 閉じる
         y = PAD + 12
         btns = [
             ("b_det", "▲" if self.detail else "▼", self.toggle, "詳細（展開/折りたたみ）"),
+            ("b_mode", "分" if combined else "合", self.app.switch_mode, "バラバラに表示" if combined else "まとめて表示"),
             ("b_rel", self.app.rel_label(), self.app.refresh, "今すぐ取得（Claude・Codex・Antigravity）"),
             ("b_h15", "15", self.hide_15m, "15分間非表示"),
             ("b_hrst", "R", self.hide_until_reset, "次回リセットまで非表示"),
             ("b_close", "✕", self.close, "閉じる")
         ]
-        bx_start = width - 4 - len(btns) * 19
-        for i, (tag, label, fn, tip) in enumerate(btns):
-            btn_x = bx_start + i * 19
-            c.create_rectangle(btn_x, PAD + 3, btn_x + 16, PAD + 21, outline=DM, fill=BG, tags=tag)
-            c.create_text(btn_x + 8, y, text=label, font=self.fs, fill=FG, tags=tag)
-            c.tag_bind(tag, "<ButtonRelease-1>", lambda e, fn=fn: self.r.after(1, fn))
-            c.tag_bind(tag, "<Enter>", lambda e, t=tip: self.show_tip(e, t))
-            c.tag_bind(tag, "<Leave>", lambda e: self.hide_tip())
-
-        height = PAD * 2 + H
-        self._halo = False
-        self.row_w, self.row_h = width, height
 
         # 詳細表示
         if self.detail:
             fd, fdb = self.fd, self.fdb
-            self._panel = c.create_rectangle(0, PAD + H + 1, 2000, 2000, fill=BG, outline=LINE)
+            if not combined:
+                self._panel = c.create_rectangle(0, PAD + H + 1, 2000, 2000, fill=BG, outline=LINE)
             LH = fd.metrics("linespace") + 4
             x0 = PAD + 8
             c1 = x0 + 8 + fdb.measure("1w") + 12
             c2 = c1 + fdb.measure("残り100%") + 16
-            yy = PAD + H + 6
-            c.create_line(PAD + 2, yy - 3, width - PAD - 2, yy - 3, fill=LINE)
-
-            if self.key == "antigravity":
-                agy, models = agy_models(self.app.data)
-                cur = str(agy.get("current_model") or "")
-                if cur:
-                    width = max(width, self.text(x0 + 8, yy + LH // 2, f"現在: {cur}", fd, DM) + PAD + 10); yy += LH
-                for m in models:
-                    name = str(m.get("name") or "")
-                    c.create_oval(x0, yy + LH // 2 - 4, x0 + 8, yy + LH // 2 + 4, fill=agy_color(name), width=0)
-                    width = max(width, self.text(x0 + 14, yy + LH // 2, name, fdb) + PAD + 10); yy += LH
-                    tr = today_quota(m.get("five_hour"), m.get("weekly"))
-                    width = max(width, self.text(x0 + 8, yy + LH // 2, today_line(tr), fd, MUTED if tr.get("unknown") else tr["color"]) + PAD + 10); yy += LH
-                    yy, width = self._detail_rows(m, tr, x0, c1, c2, yy, LH, width)
-                if not models:
-                    self.text(x0 + 8, yy + LH // 2, "データなし", fd, MUTED); yy += LH
-                totals = agy.get("totals") or {}
-                parts = []
-                for wk, label in (("today", "今日"), ("weekly", "1週")):
-                    t = totals.get(wk)
-                    if t: parts.append(f"{label} {t.get('prompts', 0)}回/{t.get('steps', 0)}s ({fmt_tok(t.get('total_tokens'))})")
-                if parts:
-                    width = max(width, self.text(x0 + 8, yy + LH // 2, " · ".join(parts), fd, DM) + PAD + 10); yy += LH
-                a = todt(agy.get("as_of"))
+            if combined:
+                yy = 0
+                for n, key in enumerate(keys):
+                    if n:
+                        c.create_line(PAD + 2, yy + 2, width - PAD - 2, yy + 2, fill=LINE)
+                        yy += 4
+                    self._title(key, yy); yy += PAD + 24
+                    yy, width = self._detail(key, x0, c1, c2, yy, LH, width)
             else:
-                self.icon(self.key, x0, yy + LH // 2 - 7)
-                width = max(width, self.text(x0 + 20, yy + LH // 2, self.name, fdb) + PAD + 10); yy += LH
-                tr = today_quota(service.get("five_hour"), service.get("weekly"))
-                tline = today_line(tr)
-                tcol = MUTED if tr.get("unknown") else tr["color"]
-                width = max(width, self.text(x0 + 8, yy + LH // 2, tline, fd, tcol) + PAD + 10); yy += LH
-                yy, width = self._detail_rows(service, tr, x0, c1, c2, yy, LH, width)
-                a = todt(service.get("as_of"))
-                rc = service.get("reset_count")
-                self.text(x0 + 8, yy + LH // 2, "リセット回数 " + ("不明" if rc is None else f"{rc}回"), fd, DM); yy += LH
-
-            old = a and (dt.datetime.now(JST) - a).total_seconds() > 6 * 3600
-            line = f"取得 {fmt(a)}（{ago(a)}）" if a else "取得 不明"
-            if old: line += "  古い値"
-            width = max(width, self.text(x0 + 8, yy + LH // 2, line, fd, "#eab308" if old else DM) + PAD + 10); yy += LH
+                yy = PAD + H + 6
+                c.create_line(PAD + 2, yy - 3, width - PAD - 2, yy - 3, fill=LINE)
+                yy, width = self._detail(self.key, x0, c1, c2, yy, LH, width)
 
             fa = todt((self.app.data or {}).get("fetched_at"))
             fa_str = fa.strftime("%Y/%m/%d %H:%M:%S") if fa else "不明"
@@ -615,7 +637,23 @@ class ServiceWidget:
             c.tag_bind(help_tag, "<ButtonRelease-1>", lambda e: self.r.after(1, lambda: webbrowser.open(HELP_URL)))
             yy += LH
             height = yy + PAD + 2
-            c.coords(self._panel, 0, PAD + H + 1, width - 1, height - 1)
+            if not combined:
+                c.coords(self._panel, 0, PAD + H + 1, width - 1, height - 1)
+        else:
+            height = PAD * 2 + H
+
+        # ボタンは右端の幅が決まってから置く（小表示は幅246の位置）
+        bx_start = 246 - 4 - len(btns) * 19
+        for i, (tag, label, fn, tip) in enumerate(btns):
+            btn_x = bx_start + i * 19
+            c.create_rectangle(btn_x, PAD + 3, btn_x + 16, PAD + 21, outline=DM, fill=BG, tags=tag)
+            c.create_text(btn_x + 8, y, text=label, font=self.fs, fill=FG, tags=tag)
+            c.tag_bind(tag, "<ButtonRelease-1>", lambda e, fn=fn: self.r.after(1, fn))
+            c.tag_bind(tag, "<Enter>", lambda e, t=tip: self.show_tip(e, t))
+            c.tag_bind(tag, "<Leave>", lambda e: self.hide_tip())
+
+        self._halo = False
+        self.row_w, self.row_h = width, height
 
         c.config(width=width, height=height)
         self.sync_bg()
@@ -638,10 +676,12 @@ class ServiceWidget:
 
     def hide_until_reset(self):
         svcs = (self.app.data or {}).get("services", {})
-        service = svcs.get(self.key) or {}
         now = dt.datetime.now(JST)
         resets = []
-        for item in (agy_models(self.app.data)[1] if self.key == "antigravity" else [service]):
+        items = []
+        for key in self.keys():
+            items += agy_models(self.app.data)[1] if key == "antigravity" else [svcs.get(key) or {}]
+        for item in items:
             for wk in ("five_hour", "weekly"):
                 r = todt((item.get(wk) or {}).get("resets_at"))
                 if r and r > now:
@@ -679,6 +719,7 @@ class ServiceWidget:
         self.app.on_widget_close(self.key)
 
     def clamp(self):
+        if not self.r.winfo_exists(): return
         wa = work_area(self.hwnd())
         if not wa: return
         L, T, R, B, _ = wa
@@ -691,7 +732,7 @@ class ServiceWidget:
                 k = self.r.winfo_screenwidth() / (ctypes.windll.user32.GetSystemMetrics(0) or 1)
                 L, T, R, B = (round(v * k) for v in (r.left, r.top, r.right, r.bottom))
             except Exception: pass
-            offset = [k for k, _ in SERVICES].index(self.key) * (w + MARGIN + 4)
+            offset = 0 if self.key == "all" else [k for k, _ in SERVICES].index(self.key) * (w + MARGIN + 4)
             x, y = R - w - MARGIN - offset, T + MARGIN
             self.r.geometry(f"+{x}+{y}"); self.r.attributes("-alpha", 1.0); self.save_pos(xy=(x, y)); return
         nx = max(L + MARGIN, min(x, R - w - MARGIN)); ny = max(T + MARGIN, min(y, B - h - MARGIN))
@@ -719,9 +760,9 @@ class AIUsageApp:
         self.err = None
         self.spin = 0
 
+        self.mode = self.load_pos("mode") or "combined"  # 初期値はまとめて表示
         self.widgets = {}
-        for key, name in SERVICES:
-            self.widgets[key] = ServiceWidget(self, key, name)
+        self.build_widgets()
 
         self.reload()
         self.loop()
@@ -737,12 +778,38 @@ class AIUsageApp:
         if "--test-toast" in sys.argv:
             toast("AI利用枠ウィジェット", "テスト通知: 表示確認用")
 
+    def build_widgets(self):
+        for key, name in ([("all", "AI利用枠")] if self.mode == "combined" else SERVICES):
+            self.widgets[key] = ServiceWidget(self, key, name)
+
+    def switch_mode(self):
+        for w in self.widgets.values():
+            w.save_pos()
+            w.hide_tip()
+            w.r.destroy()
+        self.widgets.clear()
+        self.mode = "separate" if self.mode == "combined" else "combined"
+        try:
+            os.makedirs(STATE, exist_ok=True)
+            try: saved = json.load(open(POS, encoding="utf-8"))
+            except Exception: saved = {}
+            saved["mode"] = self.mode
+            json.dump(saved, open(POS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+        self.build_widgets()
+
     def load_pos(self, key):
         try:
             p = json.load(open(POS, encoding="utf-8"))
             if isinstance(p, dict):
                 if key in p:
                     return p[key]
+                if key == "mode":
+                    return None
+                if key == "all":  # 初回は、一番上にあった個別ウィンドウの位置に出す
+                    saved = [p[k] for k, _ in SERVICES if k in p]
+                    return min(saved, key=lambda v: v["y"]) if saved else None
                 if "x" in p and "y" in p:  # 旧単一設定からのマイグレーション
                     base_x = int(p["x"])
                     base_y = int(p["y"])
