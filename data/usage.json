@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-27T21:21:59+09:00",
+  "fetched_at": "2026-12-27T21:35:20+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -41,7 +41,7 @@
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-27T21:21:41+09:00",
+      "as_of": "2026-12-27T21:35:11+09:00",
       "error": null,
       "day_track": {
         "week_start": "2026-12-27T11:58:07+09:00",
@@ -52,7 +52,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-27T21:21:41+09:00",
+      "as_of": "2026-12-27T21:35:11+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Neon (High)",
       "totals": {
@@ -82,12 +82,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 382,
-          "steps": 3060,
-          "input_tokens": 34427939,
-          "output_tokens": 3384120,
-          "cache_read_tokens": 402408842,
-          "total_tokens": 37812059
+          "prompts": 381,
+          "steps": 3054,
+          "input_tokens": 34170584,
+          "output_tokens": 3372543,
+          "cache_read_tokens": 401208578,
+          "total_tokens": 37543127
         }
       },
       "models": [
@@ -120,12 +120,12 @@
             "used_percent": 87.0,
             "remain_percent": 13.0,
             "resets_at": "2026-12-27T22:05:17+09:00",
-            "prompts": 377,
-            "steps": 3029,
-            "input_tokens": 33795320,
-            "output_tokens": 3361078,
-            "cache_read_tokens": 397353276,
-            "total_tokens": 37156398
+            "prompts": 376,
+            "steps": 3023,
+            "input_tokens": 33537965,
+            "output_tokens": 3349501,
+            "cache_read_tokens": 396153012,
+            "total_tokens": 36887466
           },
           "last_used_at": "2026-12-27T21:20:26+09:00",
           "day_track": {
