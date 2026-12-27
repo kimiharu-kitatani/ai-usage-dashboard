@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-28T04:04:38+09:00",
+  "fetched_at": "2026-12-28T04:14:40+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": null,
-        "resets_at": null
+        "used_percent": 0.0,
+        "resets_at": "2026-12-28T09:00:00+09:00"
       },
       "weekly": {
-        "used_percent": 77.0,
+        "used_percent": 78.0,
         "resets_at": "2026-12-28T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-28T03:25:43+09:00",
-      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
+      "as_of": "2026-12-28T04:04:10+09:00",
+      "error": null,
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-12-21T09:00:00+09:00",
@@ -27,13 +27,13 @@
           "6": 29.0,
           "7": 52.0
         },
-        "last_weekly_used": 77.0
+        "last_weekly_used": 78.0
       }
     },
     "codex": {
       "five_hour": {
         "used_percent": 0.0,
-        "resets_at": "2026-12-28T09:04:10+09:00"
+        "resets_at": "2026-12-28T09:14:16+09:00"
       },
       "weekly": {
         "used_percent": 10.0,
@@ -41,7 +41,7 @@
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-28T04:04:11+09:00",
+      "as_of": "2026-12-28T04:14:16+09:00",
       "error": null,
       "day_track": {
         "week_start": "2026-12-27T11:58:07+09:00",
@@ -52,7 +52,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-28T04:04:11+09:00",
+      "as_of": "2026-12-28T04:14:16+09:00",
       "source": "agy -p /usage",
       "current_model": "Claude Opus 5.5 (Medium)",
       "totals": {
@@ -97,7 +97,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-28T09:04:18+09:00",
+            "resets_at": "2026-12-28T09:14:23+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
