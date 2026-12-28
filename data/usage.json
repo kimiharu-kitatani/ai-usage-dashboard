@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-28T19:04:39+09:00",
+  "fetched_at": "2026-12-28T19:44:38+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 7.0,
-        "resets_at": "2026-12-28T19:30:00+09:00"
+        "used_percent": 2.0,
+        "resets_at": "2026-12-29T00:40:00+09:00"
       },
       "weekly": {
         "used_percent": 9.0,
@@ -13,7 +13,7 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-28T18:07:45+09:00",
+      "as_of": "2026-12-28T19:44:11+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -27,7 +27,7 @@
     "codex": {
       "five_hour": {
         "used_percent": 0.0,
-        "resets_at": "2026-12-29T00:04:28+09:00"
+        "resets_at": "2026-12-29T00:44:13+09:00"
       },
       "weekly": {
         "used_percent": 6.0,
@@ -35,7 +35,7 @@
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-28T19:04:30+09:00",
+      "as_of": "2026-12-28T19:44:14+09:00",
       "error": null,
       "day_track": {
         "week_start": "2026-12-28T11:56:35+09:00",
@@ -46,7 +46,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-28T19:04:30+09:00",
+      "as_of": "2026-12-28T19:44:14+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Neon (High)",
       "totals": {
@@ -54,12 +54,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 44,
-          "steps": 231,
-          "input_tokens": 2902862,
-          "output_tokens": 293408,
-          "cache_read_tokens": 57989229,
-          "total_tokens": 3196270
+          "prompts": 43,
+          "steps": 221,
+          "input_tokens": 2831408,
+          "output_tokens": 289926,
+          "cache_read_tokens": 57545744,
+          "total_tokens": 3121334
         },
         "today": {
           "used_percent": null,
@@ -89,15 +89,15 @@
           "key": "agy_gemini_models",
           "name": "Gemini Models",
           "five_hour": {
-            "used_percent": 43.0,
-            "remain_percent": 57.0,
-            "resets_at": "2026-12-28T19:18:02+09:00",
-            "prompts": 29,
-            "steps": 194,
-            "input_tokens": 2465960,
-            "output_tokens": 252102,
-            "cache_read_tokens": 55978226,
-            "total_tokens": 2718062
+            "used_percent": 0.0,
+            "remain_percent": 100.0,
+            "resets_at": "2026-12-29T00:18:02+09:00",
+            "prompts": 28,
+            "steps": 184,
+            "input_tokens": 2394506,
+            "output_tokens": 248620,
+            "cache_read_tokens": 55534741,
+            "total_tokens": 2643126
           },
           "today": {
             "used_percent": null,
