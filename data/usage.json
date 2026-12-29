@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-30T00:34:42+09:00",
+  "fetched_at": "2026-12-30T01:04:24+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 7.0,
+        "used_percent": 10.0,
         "resets_at": "2026-12-30T04:30:00+09:00"
       },
       "weekly": {
-        "used_percent": 17.0,
+        "used_percent": 18.0,
         "resets_at": "2027-01-04T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-30T00:14:39+09:00",
+      "as_of": "2026-12-30T00:34:32+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -22,13 +22,13 @@
           "1": 0.0,
           "2": 10.0
         },
-        "last_weekly_used": 17.0
+        "last_weekly_used": 18.0
       }
     },
     "codex": {
       "five_hour": {
         "used_percent": 0.0,
-        "resets_at": "2026-12-30T05:34:29+09:00"
+        "resets_at": "2026-12-30T06:04:13+09:00"
       },
       "weekly": {
         "used_percent": 14.0,
@@ -36,7 +36,7 @@
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-30T00:34:31+09:00",
+      "as_of": "2026-12-30T01:04:15+09:00",
       "error": null,
       "day_track": {
         "week_start": "2026-12-29T12:02:48+09:00",
@@ -47,7 +47,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-30T00:34:31+09:00",
+      "as_of": "2026-12-30T01:04:15+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Helium (Medium)",
       "totals": {
@@ -55,12 +55,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 11,
-          "steps": 57,
-          "input_tokens": 519594,
-          "output_tokens": 25827,
-          "cache_read_tokens": 9554933,
-          "total_tokens": 545421
+          "prompts": 1,
+          "steps": 1,
+          "input_tokens": 3288,
+          "output_tokens": 1253,
+          "cache_read_tokens": 380671,
+          "total_tokens": 4541
         },
         "today": {
           "used_percent": null,
@@ -92,13 +92,13 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-30T04:58:01+09:00",
-            "prompts": 11,
-            "steps": 57,
-            "input_tokens": 519594,
-            "output_tokens": 25827,
-            "cache_read_tokens": 9554933,
-            "total_tokens": 545421
+            "resets_at": "2026-12-30T06:04:18+09:00",
+            "prompts": 1,
+            "steps": 1,
+            "input_tokens": 3288,
+            "output_tokens": 1253,
+            "cache_read_tokens": 380671,
+            "total_tokens": 4541
           },
           "today": {
             "used_percent": null,
