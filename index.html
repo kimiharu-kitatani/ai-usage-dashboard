@@ -471,8 +471,8 @@ body.expanded #top3{display:block}
   </header>
   <!-- スマホ用タブバー（PCでは非表示） -->
   <nav class="swipe-tabs" id="swipe-tabs" aria-label="モデル切り替え">
-    <button type="button" class="stab active" data-idx="0">★ TOP 3</button>
-    <button type="button" class="stab" data-idx="1">今日</button>
+    <button type="button" class="stab active" data-idx="0">今日</button>
+    <button type="button" class="stab" data-idx="1">★ TOP 3</button>
     <button type="button" class="stab" data-idx="2">Claude</button>
     <button type="button" class="stab" data-idx="3">Codex</button>
     <button type="button" class="stab" data-idx="4">Antigravity</button>
@@ -480,10 +480,10 @@ body.expanded #top3{display:block}
 
   <!-- スワイプ＆PCグリッド用トラック -->
   <div class="swipe-track" id="swipe-track">
+    <div class="swipe-pane" id="pane-today"></div>
     <div class="swipe-pane" id="pane-top3">
       <div id="top3"></div>
     </div>
-    <div class="swipe-pane" id="pane-today"></div>
     <div class="swipe-pane" id="pane-claude"></div>
     <div class="swipe-pane" id="pane-codex"></div>
     <div class="swipe-pane" id="pane-antigravity"></div>
@@ -1140,7 +1140,7 @@ function initSwipeTabs() {
 
   // URLハッシュによる初期タブ指定対応 (#claude 等)
   const hash = location.hash.replace('#', '');
-  if (hash === 'today') tabs[1]?.click();
+  if (hash === 'today') tabs[0]?.click();
   else if (hash === 'claude') tabs[2]?.click();
   else if (hash === 'codex') tabs[3]?.click();
   else if (hash === 'antigravity') tabs[4]?.click();
