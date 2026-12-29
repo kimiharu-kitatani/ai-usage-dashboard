@@ -905,9 +905,9 @@ function renderToday() {
   const claude = services.claude || {}, codex = services.codex || {}, agy = services.antigravity || {};
   add("Claude Code", "claude", claude, asOfOf(claude));
   const models = Array.isArray(agy.models) ? agy.models : [];
-  models.forEach(m => {
+  models.filter(m => !/claude/i.test(m.name)).forEach(m => {
     const key = m.key || ("agy_" + String(m.name).toLowerCase().replace(/[^a-z0-9]+/g, "_"));
-    const short = /gemini/i.test(m.name) ? "Gemini" : /claude/i.test(m.name) ? "Claude・GPT" : m.name;
+    const short = /gemini/i.test(m.name) ? "Gemini" : m.name;
     add("Antigravity（" + short + "）", key, m, asOfOf(agy));
   });
   if (!models.length) add("Antigravity", "antigravity", {}, asOfOf(agy));
