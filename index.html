@@ -250,6 +250,9 @@ body.expanded #top3{display:block}
     grid-column: 1 / -1 !important;
   }
   #pane-top3 > #top3 { display: block; margin-bottom: 4px; }
+  #pane-today {
+    grid-column: 1 / -1 !important;
+  }
   #pane-claude, #pane-codex {
     min-width: 0 !important;
   }
@@ -469,9 +472,10 @@ body.expanded #top3{display:block}
   <!-- スマホ用タブバー（PCでは非表示） -->
   <nav class="swipe-tabs" id="swipe-tabs" aria-label="モデル切り替え">
     <button type="button" class="stab active" data-idx="0">★ TOP 3</button>
-    <button type="button" class="stab" data-idx="1">Claude</button>
-    <button type="button" class="stab" data-idx="2">Codex</button>
-    <button type="button" class="stab" data-idx="3">Antigravity</button>
+    <button type="button" class="stab" data-idx="1">今日</button>
+    <button type="button" class="stab" data-idx="2">Claude</button>
+    <button type="button" class="stab" data-idx="3">Codex</button>
+    <button type="button" class="stab" data-idx="4">Antigravity</button>
   </nav>
 
   <!-- スワイプ＆PCグリッド用トラック -->
@@ -479,6 +483,7 @@ body.expanded #top3{display:block}
     <div class="swipe-pane" id="pane-top3">
       <div id="top3"></div>
     </div>
+    <div class="swipe-pane" id="pane-today"></div>
     <div class="swipe-pane" id="pane-claude"></div>
     <div class="swipe-pane" id="pane-codex"></div>
     <div class="swipe-pane" id="pane-antigravity"></div>
@@ -878,6 +883,38 @@ function renderAntigravity(strip, det, wrap) {
   showAgy(AGY_TABS[0][0]);
 }
 
+// 「今日使える分」だけを Claude Code → Antigravity → Codex の順で並べる
+function renderToday() {
+  const pane = document.getElementById("pane-today");
+  if (!pane) return;
+  pane.textContent = "";
+  const card = document.createElement("section");
+  card.className = "card";
+  card.innerHTML = '<div class="card-head"><h2 class="name">今日使える分</h2></div><div class="rows"></div>';
+  const rows = card.querySelector(".rows");
+  const services = (DATA && DATA.services) || {};
+  const add = (label, key, auto, asOf) => {
+    const man = loadManual(key);
+    const manSavedAt = man && man.saved_at ? new Date(man.saved_at) : null;
+    const tr = todayRemain(auto.five_hour, man && man.five_hour, auto.weekly, man && man.weekly, manSavedAt, asOf, auto.day_track);
+    const row = dailyWindowRow(tr);
+    row.querySelector(".label").textContent = label;
+    rows.appendChild(row);
+  };
+  const asOfOf = (x) => toDate(x.as_of) || toDate(DATA && DATA.fetched_at);
+  const claude = services.claude || {}, codex = services.codex || {}, agy = services.antigravity || {};
+  add("Claude Code", "claude", claude, asOfOf(claude));
+  const models = Array.isArray(agy.models) ? agy.models : [];
+  models.forEach(m => {
+    const key = m.key || ("agy_" + String(m.name).toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+    const short = /gemini/i.test(m.name) ? "Gemini" : /claude/i.test(m.name) ? "Claude・GPT" : m.name;
+    add("Antigravity（" + short + "）", key, m, asOfOf(agy));
+  });
+  if (!models.length) add("Antigravity", "antigravity", {}, asOfOf(agy));
+  add("Codex", "codex", codex, asOfOf(codex));
+  pane.appendChild(card);
+}
+
 function renderTop3(det) {
   const top3El = document.getElementById("top3");
   if (!top3El) return;
@@ -1103,9 +1140,10 @@ function initSwipeTabs() {
 
   // URLハッシュによる初期タブ指定対応 (#claude 等)
   const hash = location.hash.replace('#', '');
-  if (hash === 'claude') tabs[1]?.click();
-  else if (hash === 'codex') tabs[2]?.click();
-  else if (hash === 'antigravity') tabs[3]?.click();
+  if (hash === 'today') tabs[1]?.click();
+  else if (hash === 'claude') tabs[2]?.click();
+  else if (hash === 'codex') tabs[3]?.click();
+  else if (hash === 'antigravity') tabs[4]?.click();
 }
 
 function render() {
@@ -1298,6 +1336,7 @@ function render() {
   const agyPane = document.getElementById("pane-antigravity") || wrap;
   renderAntigravity(strip, det, agyPane);
   renderTop3(det);
+  renderToday();
   initSwipeTabs();
   // Grok Bot: 自動取得不可のため常に「不明」（推測値は入れない）
   const gg = document.createElement("div"); gg.className = "mg"; gg.title = "Grok Bot（タップで詳細）";
