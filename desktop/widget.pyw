@@ -973,6 +973,23 @@ def quit_event():
     return k.CreateEventW(None, False, False, QUIT_EVENT)
 
 
+def release_window_hotkey():
+    """ショートカットキーで起動すると、Windows は最初のウィンドウに Ctrl+Alt+R を割り当てる。
+    残すと次の Ctrl+Alt+R がそのウィンドウの前面化になり --toggle が起動しないので、外す。"""
+    u = ctypes.windll.user32
+    u.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    proc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def clear(hwnd, _):
+        pid = wintypes.DWORD()
+        u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        if pid.value == os.getpid():
+            u.SendMessageW(hwnd, 0x0032, 0, 0)  # WM_SETHOTKEY: 割り当てなし
+        return True
+
+    u.EnumWindows(proc(clear), 0)
+
+
 def watch_quit(app):
     """起動中だけ Ctrl+Shift+R を終了キーにする。Ctrl+Alt+R（ショートカットの --toggle）の終了合図もここで受ける。"""
     ev = quit_event()
@@ -1009,6 +1026,8 @@ def watch_quit(app):
         app.root.after(200, poll)
 
     poll()
+    for ms in (100, 2000):  # ウィンドウが出そろう前後の2回
+        app.root.after(ms, release_window_hotkey)
 
 
 def single_instance():
