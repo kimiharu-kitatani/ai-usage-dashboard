@@ -1,29 +1,30 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-31T08:25:25+09:00",
+  "fetched_at": "2026-12-31T10:05:06+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 35.0,
-        "resets_at": "2026-12-31T09:00:00+09:00"
+        "used_percent": null,
+        "resets_at": null
       },
       "weekly": {
-        "used_percent": 30.0,
+        "used_percent": 31.0,
         "resets_at": "2027-01-04T09:00:00+09:00"
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-31T08:06:41+09:00",
-      "error": null,
+      "as_of": "2026-12-31T08:25:18+09:00",
+      "error": "5時間枠は記録後にリセット済み（次回利用時に更新）",
       "auth_expired": false,
       "day_track": {
         "week_start": "2026-12-28T09:00:00+09:00",
         "day_start_used": {
           "1": 0.0,
           "2": 10.0,
-          "3": 20.0
+          "3": 20.0,
+          "4": 31.0
         },
-        "last_weekly_used": 30.0
+        "last_weekly_used": 31.0
       }
     },
     "codex": {
@@ -33,14 +34,14 @@
       },
       "weekly": {
         "used_percent": 9.0,
-        "resets_at": "2027-01-06T11:55:51+09:00"
+        "resets_at": "2027-01-06T11:55:52+09:00"
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-31T08:25:17+09:00",
+      "as_of": "2026-12-31T10:04:59+09:00",
       "error": null,
       "day_track": {
-        "week_start": "2026-12-30T11:55:51+09:00",
+        "week_start": "2026-12-30T11:55:52+09:00",
         "day_start_used": {
           "1": 0.0
         },
@@ -48,7 +49,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-31T08:25:17+09:00",
+      "as_of": "2026-12-31T10:04:59+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Hydrogen (Medium)",
       "totals": {
@@ -93,7 +94,7 @@
           "five_hour": {
             "used_percent": 0.0,
             "remain_percent": 100.0,
-            "resets_at": "2026-12-31T13:25:22+09:00",
+            "resets_at": "2026-12-31T15:05:02+09:00",
             "prompts": 0,
             "steps": 0,
             "input_tokens": 0,
