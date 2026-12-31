@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-31T21:18:17+09:00",
+  "fetched_at": "2026-12-31T21:31:13+09:00",
   "services": {
     "claude": {
       "five_hour": {
-        "used_percent": 10.0,
+        "used_percent": 14.0,
         "resets_at": "2027-01-01T01:30:00+09:00"
       },
       "weekly": {
@@ -13,7 +13,7 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2026-12-31T21:06:12+09:00",
+      "as_of": "2026-12-31T21:18:07+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -30,7 +30,7 @@
     "codex": {
       "five_hour": {
         "used_percent": 0.0,
-        "resets_at": "2027-01-01T02:18:06+09:00"
+        "resets_at": "2027-01-01T02:31:02+09:00"
       },
       "weekly": {
         "used_percent": 14.0,
@@ -38,7 +38,7 @@
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2026-12-31T21:18:07+09:00",
+      "as_of": "2026-12-31T21:31:03+09:00",
       "error": null,
       "day_track": {
         "week_start": "2026-12-30T11:55:52+09:00",
@@ -50,7 +50,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2026-12-31T21:18:07+09:00",
+      "as_of": "2026-12-31T21:31:03+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Hydrogen (Medium)",
       "totals": {
