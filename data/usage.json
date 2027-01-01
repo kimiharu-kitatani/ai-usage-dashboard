@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fetched_at": "2027-01-01T15:36:15+09:00",
+  "fetched_at": "2027-01-01T16:01:32+09:00",
   "services": {
     "claude": {
       "five_hour": {
@@ -13,7 +13,7 @@
       },
       "reset_count": null,
       "source": "Claude Code statusline (最後に Claude Code を使った時点の値)",
-      "as_of": "2027-01-01T15:26:01+09:00",
+      "as_of": "2027-01-01T15:36:06+09:00",
       "error": null,
       "auth_expired": false,
       "day_track": {
@@ -39,7 +39,7 @@
       },
       "reset_count": 0,
       "source": "codex app-server account/rateLimits/read",
-      "as_of": "2027-01-01T15:36:06+09:00",
+      "as_of": "2027-01-01T16:01:25+09:00",
       "error": null,
       "day_track": {
         "week_start": "2027-01-01T11:56:30+09:00",
@@ -50,7 +50,7 @@
       }
     },
     "antigravity": {
-      "as_of": "2027-01-01T15:36:06+09:00",
+      "as_of": "2027-01-01T16:01:25+09:00",
       "source": "agy -p /usage",
       "current_model": "Gemini Helium (Medium)",
       "totals": {
@@ -80,12 +80,12 @@
           "used_percent": null,
           "remain_percent": null,
           "resets_at": null,
-          "prompts": 439,
-          "steps": 3578,
-          "input_tokens": 32628712,
-          "output_tokens": 3705299,
-          "cache_read_tokens": 503634496,
-          "total_tokens": 36334011
+          "prompts": 424,
+          "steps": 3432,
+          "input_tokens": 31287026,
+          "output_tokens": 3448403,
+          "cache_read_tokens": 491705327,
+          "total_tokens": 34735429
         }
       },
       "models": [
@@ -118,12 +118,12 @@
             "used_percent": 51.0,
             "remain_percent": 49.0,
             "resets_at": "2027-01-03T22:05:17+09:00",
-            "prompts": 415,
-            "steps": 3466,
-            "input_tokens": 31201612,
-            "output_tokens": 3602428,
-            "cache_read_tokens": 489197469,
-            "total_tokens": 34804040
+            "prompts": 400,
+            "steps": 3320,
+            "input_tokens": 29859926,
+            "output_tokens": 3345532,
+            "cache_read_tokens": 477268300,
+            "total_tokens": 33205458
           },
           "last_used_at": "2027-01-01T14:27:57+09:00",
           "day_track": {
